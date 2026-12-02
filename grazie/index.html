@@ -41,6 +41,14 @@ fbq('track','Lead'); // [CLAUDE] 07/10/2026: rimesso come dal 07/09. Tolto il 05
     .videobox .note{font-size:13px;color:var(--grey)}
     /* VIDEO: quando è pronto, sostituire il div .inner con l'iframe/video, es.
        <iframe src="URL_VIDEO" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe> */
+    /* [CLAUDE] 02/12/2026: la demo completa del programma, la stessa di /video-demo, aggiornata da sola dopo ogni webinar */
+    .demo-completa{display:block;text-decoration:none;color:#fff;background:var(--ink2);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:30px}
+    .demo-completa .copertina{position:relative;display:block;aspect-ratio:16/9;background:#000}
+    .demo-completa .copertina img{width:100%;height:100%;object-fit:cover;display:block}
+    .demo-completa .testo{display:block;padding:18px 20px}
+    .demo-completa .testo b{display:block;font-family:'Outfit',sans-serif;font-weight:900;font-size:17px;margin-bottom:4px}
+    .demo-completa .testo span{font-size:14px;color:var(--grey);line-height:1.5}
+    .demo-completa .testo em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;color:var(--gold)}
     .steps{display:flex;flex-direction:column;gap:14px;margin-bottom:30px}
     .step{display:flex;gap:14px;align-items:flex-start;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
     .step .n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(240,180,41,.15);color:var(--gold);font-family:'Outfit',sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center}
@@ -91,6 +99,13 @@ fbq('track','Lead'); // [CLAUDE] 07/10/2026: rimesso come dal 07/09. Tolto il 05
       <video id="video-grazie" controls playsinline preload="metadata" aria-label="Video di presentazione della diretta: Commercialista AI per lo studio" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video>
       <noscript><video src="../grazie-a.mp4" controls playsinline preload="metadata" poster="../grazie-a-poster.jpg" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video></noscript>
     </div>
+
+    <!-- [CLAUDE] 02/12/2026 (Davide: «manca il video demo nuovo»): la demo completa di Gianfranco, la stessa della pagina
+         /video-demo del programma. La copertina arriva da lì, così dopo ogni webinar si aggiorna da sola. -->
+    <a class="demo-completa" id="demo-completa" href="https://commercialista-ai.davidecaiazzo.it/video-demo" target="_blank" rel="noopener">
+      <span class="copertina"><img src="https://commercialista-ai.davidecaiazzo.it/video-demo/media/poster.jpg" alt="Demo completa di Commercialista AI con Gianfranco" loading="lazy" width="1280" height="720"/></span>
+      <span class="testo"><b>Vuoi vedere subito il programma? Guarda la demo completa</b><span>Gianfranco mostra Commercialista AI dall'inizio alla fine, con i capitoli per saltare alla parte che ti interessa.</span><br/><em>Guarda la demo completa &rarr;</em></span>
+    </a>
 
     <!-- [CLAUDE] 02/10/2026: due domande, un clic ciascuna. Le risposte vanno allo stesso modulo Google degli eventi
          della prova video (evento domanda_clienti:<risposta> e domanda_ore:<risposta>), con l'email dell'iscrizione.
@@ -183,6 +198,8 @@ fbq('track','Lead'); // [CLAUDE] 07/10/2026: rimesso come dal 07/09. Tolto il 05
       try { fetch(MODULO, {method: 'POST', mode: 'no-cors', body: dati, keepalive: true}); } catch (e) {}
     }
 
+    var demo = document.getElementById('demo-completa');
+    if (demo) demo.addEventListener('click', function () { invia('demo_completa', schermo); });
     var video = document.getElementById('video-grazie');
     var nome = variante.toLowerCase();
     if (video) {
