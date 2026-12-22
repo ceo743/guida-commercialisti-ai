@@ -793,7 +793,6 @@ Usa l'intelligenza artificiale ogni giorno nelle sue aziende. Durante il webinar
 <p>Il tuo posto per giovedì 21 gennaio alle 18:00 è confermato. Ora guarda la demo di Gianfranco: la vedi subito, senza riscrivere l'email.</p>
 <p style="font-size:12px;color:rgba(255,255,255,0.4)">L'email di conferma sta arrivando. Non la trovi? Controlla Spam o Promozioni.</p>
 <a class="btn-gold" style="margin-top:14px;width:100%;justify-content:center" href="https://commercialisti.davidecaiazzo.it/grazie/">GUARDA LA DEMO &rarr;</a>
-<p style="margin-top:16px;font-size:12.5px;color:rgba(255,255,255,0.45)">Verrai reindirizzato tra <span id="countdownSec">3</span> secondi...</p>
 </div></div>
 <script>
 // ===== PARTICLE CANVAS =====
@@ -897,8 +896,8 @@ function mostraConferma(){
   // [CLAUDE] 2026-10-02 prova A/B: segna l'iscrizione riuscita per la variante (non tocca l'invio a Kajabi)
   try{if(window.DCLanding)window.DCLanding.iscrizione();}catch(err){}
   document.getElementById('confirmModal').classList.add('open');
-  var sec=3,ce=document.getElementById('countdownSec');
-  var t=setInterval(function(){sec--;ce.textContent=sec;if(sec<=0){clearInterval(t);window.location.href='https://commercialisti.davidecaiazzo.it/grazie/';}},1000);
+  // [CLAUDE] 22/12/2026: subito alla pagina grazie, che dice già «posto riservato» e porta alla demo
+  window.location.href='https://commercialisti.davidecaiazzo.it/grazie/';
 }
 function submitForm(e){
   e.preventDefault();
