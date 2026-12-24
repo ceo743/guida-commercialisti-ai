@@ -17,7 +17,10 @@
      Chiave nuova (dc_pagina_ott): tutti vengono riassegnati una volta, poi restano sulla stessa pagina.
      24/12 (scelta di Gianfranco, 23/12): restano B, C e D, un terzo ciascuna. Escono A ed E; rientra C con il titolo nuovo.
      Chi era su A, E o F viene riassegnato una volta; chi era su B, C o D resta sulla sua pagina.
-     La pagina si segna in utm_campaign (…-ott-a/b/c/d), che arriva su Kajabi e sul foglio Lead.
+     24/12 pomeriggio (scelta di Gianfranco, 24/12): restano B e G, metà ciascuna. G = /workshop-ott-g, copia di B con un
+     altro titolo. Escono C e D. Chiave nuova (dc_pagina_ott_bg): tutti vengono riassegnati una volta, anche chi era su B,
+     così chi torna sul sito si divide a metà fra le due e il confronto è alla pari.
+     La pagina si segna in utm_campaign (…-ott-b/g), che arriva su Kajabi e sul foglio Lead.
      Ipotesi e verdetto: Drive «2. Claude», Projects/Tool-Commercialisti/consegne-a-sviluppi/workshop-pagine-ott-20261017/ipotesi.md
      Per vedere la pagina principale senza smistamento: ?pagina=principale (oppure ?prova=1). -->
 <script>
@@ -25,15 +28,14 @@
   try {
     var q = new URLSearchParams(window.location.search);
     if (q.get('pagina') === 'principale' || q.get('prova') === '1' || !/^https?:$/.test(window.location.protocol)) return;
-    var mappa = {B: '/workshop-ott-b', C: '/workshop-ott-c', D: '/workshop-ott-d'};
+    var mappa = {B: '/workshop-ott-b', G: '/workshop-ott-g'};
     var v = null;
-    try { v = window.localStorage.getItem('dc_pagina_ott'); } catch (e) {}
+    try { v = window.localStorage.getItem('dc_pagina_ott_bg'); } catch (e) {}
     if (!mappa[v]) {
-      var x = Math.random();
-      v = x < 1 / 3 ? 'B' : (x < 2 / 3 ? 'C' : 'D');
-      try { window.localStorage.setItem('dc_pagina_ott', v); } catch (e) {}
+      v = Math.random() < 0.5 ? 'B' : 'G';
+      try { window.localStorage.setItem('dc_pagina_ott_bg', v); } catch (e) {}
     }
-    var c = (q.get('utm_campaign') || 'webinar-commercialisti').replace(/-(pagina|sett|ott)-[abcdef]$/i, '');
+    var c = (q.get('utm_campaign') || 'webinar-commercialisti').replace(/-(pagina|sett|ott)-[a-g]$/i, '');
     q.set('utm_campaign', c + '-ott-' + v.toLowerCase());
     window.location.replace(mappa[v] + '?' + q.toString() + window.location.hash);
   } catch (e) {}
