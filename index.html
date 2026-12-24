@@ -15,6 +15,8 @@
      Chi era già stato assegnato resta sulla sua pagina; i nuovi visitatori entrano nella ripartizione nuova.
      Le pagine /workshop-b, /workshop-c e /workshop-d (prove precedenti) restano raggiungibili ma fuori rotazione.
      Chiave nuova (dc_pagina_ott): tutti vengono riassegnati una volta, poi restano sulla stessa pagina.
+     24/12 (scelta di Gianfranco, 23/12): restano B, C e D, un terzo ciascuna. Escono A ed E; rientra C con il titolo nuovo.
+     Chi era su A, E o F viene riassegnato una volta; chi era su B, C o D resta sulla sua pagina.
      La pagina si segna in utm_campaign (…-ott-a/b/c/d), che arriva su Kajabi e sul foglio Lead.
      Ipotesi e verdetto: Drive «2. Claude», Projects/Tool-Commercialisti/consegne-a-sviluppi/workshop-pagine-ott-20261017/ipotesi.md
      Per vedere la pagina principale senza smistamento: ?pagina=principale (oppure ?prova=1). -->
@@ -23,12 +25,12 @@
   try {
     var q = new URLSearchParams(window.location.search);
     if (q.get('pagina') === 'principale' || q.get('prova') === '1' || !/^https?:$/.test(window.location.protocol)) return;
-    var mappa = {A: '/workshop', B: '/workshop-ott-b', D: '/workshop-ott-d', E: '/workshop-ott-e'};
+    var mappa = {B: '/workshop-ott-b', C: '/workshop-ott-c', D: '/workshop-ott-d'};
     var v = null;
     try { v = window.localStorage.getItem('dc_pagina_ott'); } catch (e) {}
     if (!mappa[v]) {
       var x = Math.random();
-      v = x < 0.4 ? 'A' : (x < 0.6 ? 'B' : (x < 0.8 ? 'D' : 'E'));
+      v = x < 1 / 3 ? 'B' : (x < 2 / 3 ? 'C' : 'D');
       try { window.localStorage.setItem('dc_pagina_ott', v); } catch (e) {}
     }
     var c = (q.get('utm_campaign') || 'webinar-commercialisti').replace(/-(pagina|sett|ott)-[abcdef]$/i, '');
