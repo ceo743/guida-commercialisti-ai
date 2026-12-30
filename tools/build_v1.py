@@ -45,9 +45,8 @@ STAMPA = ('<a href="https://ntplusdiritto.ilsole24ore.com/art/zucchetti-acquisis
   '<a href="https://www.leggo.it/video/libri_arriva_il_potere_di_linkedin_di_davide_caiazzo-9409483.html" target="_blank" rel="noopener noreferrer">Leggo</a>')
 
 FOOTER = '''<footer class="foot"><p>DC Academy S.r.l. | P.IVA 05125350750 | Via I. Adriano 9, Lecce | academy@davidecaiazzo.it<br/>
-<a href="https://docs.google.com/document/d/1qUNgRcZ0W9aZxutDu1Fv2k5aM6Nti4V0/edit" target="_blank" rel="noopener">Privacy</a> ·
-<a href="https://docs.google.com/document/d/1PTTs2QFMqBtZaefLHPrrfMxJRnlGewih/edit" target="_blank" rel="noopener">Cookie</a> ·
-<a href="https://docs.google.com/document/d/1K6WGjt9aFTRN-zWMvEOh5bw2A32nNag-/edit" target="_blank" rel="noopener">Condizioni di Vendita</a></p></footer>'''
+<a href="https://commercialista-ai.davidecaiazzo.it/privacy" target="_blank" rel="noopener">Privacy</a> ·
+<a href="https://commercialista-ai.davidecaiazzo.it/cookie" target="_blank" rel="noopener">Cookie</a></p></footer>'''
 
 def page(v, title, desc, fonts, css, body, note):
     return f'''<!DOCTYPE html>
