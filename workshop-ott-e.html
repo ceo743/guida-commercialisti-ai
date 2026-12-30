@@ -337,9 +337,11 @@ h2{font-size:clamp(28px,3.2vw,42px);font-weight:600;line-height:1.12;margin-bott
 <p style="font-size:12px;color:rgba(255,255,255,0.4)">L'email di conferma sta arrivando. Non la trovi? Controlla Spam o Promozioni.</p>
 <a class="btn-gold" style="margin-top:14px;width:100%;justify-content:center" href="https://commercialisti.davidecaiazzo.it/grazie/">GUARDA LA DEMO &rarr;</a>
 </div></div>
+<script src="/provenienza-webinar.js"></script>
 <script>
 (function(){
   var params = new URLSearchParams(window.location.search);
+  if (window.provenienzaWebinar) window.provenienzaWebinar(params);
   ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(key){
     var val = params.get(key);
     if(val){ var el = document.getElementById(key); if(el) el.value = val; }

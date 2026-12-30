@@ -23,11 +23,13 @@
      La pagina si segna in utm_campaign (…-ott-b/g), che arriva su Kajabi e sul foglio Lead.
      Ipotesi e verdetto: Drive «2. Claude», Projects/Tool-Commercialisti/consegne-a-sviluppi/workshop-pagine-ott-20261017/ipotesi.md
      Per vedere la pagina principale senza smistamento: ?pagina=principale (oppure ?prova=1). -->
+<script src="/provenienza-webinar.js"></script>
 <script>
 (function () {
   try {
     var q = new URLSearchParams(window.location.search);
     if (q.get('pagina') === 'principale' || q.get('prova') === '1' || !/^https?:$/.test(window.location.protocol)) return;
+    if (window.provenienzaWebinar) window.provenienzaWebinar(q);
     var mappa = {B: '/workshop-ott-b', G: '/workshop-ott-g'};
     var v = null;
     try { v = window.localStorage.getItem('dc_pagina_ott_bg'); } catch (e) {}
@@ -864,6 +866,7 @@ function toggleAccordion(el){
 <script>
 (function(){
   var params = new URLSearchParams(window.location.search);
+  if (window.provenienzaWebinar) window.provenienzaWebinar(params);
   ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(key){
     var val = params.get(key);
     if(val){ var el = document.getElementById(key); if(el) el.value = val; }
