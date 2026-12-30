@@ -765,9 +765,11 @@ function toggleAccordion(el){
 }
 
 </script>
+<script src="/provenienza-webinar.js"></script>
 <script>
 (function(){
   var params = new URLSearchParams(window.location.search);
+  if (window.provenienzaWebinar) window.provenienzaWebinar(params);
   ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(key){
     var val = params.get(key);
     if(val){ var el = document.getElementById(key); if(el) el.value = val; }
